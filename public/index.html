@@ -2,35 +2,19 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#0a0a0a">
-    <title>ECHO - Communication Sécurisée</title>
+    <title>ECHO - Authentification</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- Écran de chargement - Style Terminal -->
-    <div id="loadingScreen" class="loading-screen">
-        <div class="terminal-loader">
-            <div class="terminal-header">
-                <span class="terminal-title">ECHO_SECURE_v2.4.1</span>
-                <span class="terminal-controls">● ● ●</span>
-            </div>
-            <div class="terminal-body">
-                <div class="terminal-line">> INITIALIZING SECURE CHANNEL...</div>
-                <div class="terminal-line">> ESTABLISHING ENCRYPTED CONNECTION</div>
-                <div class="terminal-line typing-line">> AUTHENTICATION REQUIRED<span class="cursor">_</span></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Écran de connexion - Style Agence -->
-    <div id="authScreen" class="auth-screen">
+    <div class="auth-screen">
         <div class="auth-container">
             <div class="auth-logo">
                 <div class="logo-icon">
-                    <i class="fas fa-shield-haltered"></i>
+                    <i class="fas fa-shield-alt"></i>
                     <div class="logo-ring"></div>
                 </div>
                 <h2>ECHO</h2>
@@ -44,23 +28,18 @@
                 <button class="tab-btn" data-tab="register">ENREGISTRER</button>
             </div>
             
-            <!-- Connexion -->
             <form id="loginForm" class="auth-form active">
                 <div class="input-group">
                     <i class="fas fa-envelope"></i>
-                    <input type="email" id="loginEmail" placeholder="IDENTIFIANT" required autocomplete="email">
+                    <input type="email" id="loginEmail" placeholder="IDENTIFIANT" required>
                 </div>
                 <div class="input-group">
                     <i class="fas fa-key"></i>
-                    <input type="password" id="loginPassword" placeholder="CLÉ D'ACCÈS" required autocomplete="current-password">
+                    <input type="password" id="loginPassword" placeholder="CLÉ D'ACCÈS" required>
                 </div>
-                <button type="submit" class="auth-btn">
-                    <span>AUTHENTIFIER</span>
-                    <i class="fas fa-arrow-right"></i>
-                </button>
+                <button type="submit" class="auth-btn">AUTHENTIFIER</button>
             </form>
             
-            <!-- Inscription -->
             <form id="registerForm" class="auth-form">
                 <div class="input-group">
                     <i class="fas fa-user-secret"></i>
@@ -68,20 +47,17 @@
                 </div>
                 <div class="input-group">
                     <i class="fas fa-envelope"></i>
-                    <input type="email" id="registerEmail" placeholder="EMAIL CLASSIFIÉ" required autocomplete="email">
+                    <input type="email" id="registerEmail" placeholder="EMAIL CLASSIFIÉ" required>
                 </div>
                 <div class="input-group">
                     <i class="fas fa-key"></i>
-                    <input type="password" id="registerPassword" placeholder="CLÉ MAÎTRE" required autocomplete="new-password">
+                    <input type="password" id="registerPassword" placeholder="CLÉ MAÎTRE" required>
                 </div>
                 <div class="input-group">
                     <i class="fas fa-check-double"></i>
-                    <input type="password" id="registerConfirmPassword" placeholder="CONFIRMER CLÉ" required autocomplete="new-password">
+                    <input type="password" id="registerConfirmPassword" placeholder="CONFIRMER CLÉ" required>
                 </div>
-                <button type="submit" class="auth-btn">
-                    <span>CRÉER COMPTE</span>
-                    <i class="fas fa-user-plus"></i>
-                </button>
+                <button type="submit" class="auth-btn">CRÉER COMPTE</button>
             </form>
             
             <div class="encryption-note">
@@ -90,207 +66,12 @@
         </div>
     </div>
 
-    <!-- Application principale - Interface Agent -->
-    <div id="appScreen" class="app-container" style="display: none;">
-        <!-- Sidebar - Console d'opérations -->
-        <div class="sidebar">
-            <div class="sidebar-header">
-                <div class="user-info" id="userInfo">
-                    <div class="avatar-container" id="avatarContainer">
-                        <div class="avatar-ring"></div>
-                        <img id="userAvatar" class="avatar" alt="Avatar">
-                        <div class="avatar-overlay" id="avatarOverlay">
-                            <i class="fas fa-camera-retro"></i>
-                        </div>
-                    </div>
-                    <div>
-                        <span id="userName"></span>
-                        <div class="user-status" id="userStatus">
-                            <span class="status-dot"></span> ACTIF
-                        </div>
-                    </div>
-                </div>
-                <div class="header-actions">
-                    <button class="icon-btn" id="themeBtn">
-                        <i class="fas fa-moon"></i>
-                    </button>
-                    <button class="icon-btn" id="newChatBtn">
-                        <i class="fas fa-plus-circle"></i>
-                    </button>
-                    <button class="icon-btn" id="logoutBtn">
-                        <i class="fas fa-sign-out-alt"></i>
-                    </button>
-                </div>
-            </div>
-            
-            <div class="search-bar">
-                <i class="fas fa-search"></i>
-                <input type="text" id="searchInput" placeholder="RECHERCHER CONTACT...">
-                <span class="search-shortcut">⌘F</span>
-            </div>
-            
-            <div class="message-search" id="messageSearch" style="display: none;">
-                <i class="fas fa-search"></i>
-                <input type="text" id="messageSearchInput" placeholder="RECHERCHER DANS LES TRANSMISSIONS...">
-                <button class="close-search" id="closeSearchBtn">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-            
-            <div class="conversations-list" id="conversationsList">
-                <div class="loading-terminal">CONNEXION AUX CANAUX...</div>
-            </div>
-            
-            <div class="sidebar-footer">
-                <div class="encryption-status">
-                    <i class="fas fa-shield-virus"></i> SECURE CHANNEL
-                </div>
-            </div>
-        </div>
-
-        <!-- Zone de chat - Terminal de transmission -->
-        <div class="chat-area">
-            <div class="chat-header" id="chatHeader" style="display: none;">
-                <div class="contact-info">
-                    <div class="contact-avatar-ring">
-                        <img id="chatContactAvatar" class="avatar" alt="Contact">
-                    </div>
-                    <div>
-                        <h3 id="chatContactName"></h3>
-                        <div class="status" id="chatContactStatus">
-                            <span class="status-dot"></span> CONNEXION SÉCURISÉE
-                        </div>
-                    </div>
-                </div>
-                <div class="chat-actions">
-                    <button class="icon-btn" id="attachImageBtn" title="TRANSFERT IMAGE">
-                        <i class="fas fa-image"></i>
-                    </button>
-                    <button class="icon-btn" id="emojiPickerBtn" title="CODAGE ÉMOJI">
-                        <i class="fas fa-smile-wink"></i>
-                    </button>
-                    <button class="icon-btn" id="callBtn" title="CANAL VOCAL">
-                        <i class="fas fa-phone"></i>
-                    </button>
-                </div>
-            </div>
-
-            <div class="messages-container" id="messagesContainer">
-                <div class="messages-list" id="messagesList">
-                    <div class="welcome-message">
-                        <div class="encryption-badge">
-                            <i class="fas fa-shield-alt"></i>
-                            <span>CHIFFREMENT ACTIF</span>
-                        </div>
-                        <div class="matrix-symbol">⟁</div>
-                        <h3>CANAL SÉCURISÉ</h3>
-                        <p>Sélectionnez ou créez un canal pour démarrer une transmission chiffrée</p>
-                        <div class="security-info">🔒 AES-256-GCM | RSA-2048 | ZERO-ACCESS</div>
-                    </div>
-                </div>
-                <div class="typing-indicator" id="typingIndicator" style="display: none;">
-                    <div class="typing-dots">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </div>
-                    <span id="typingText">AGENT ÉCRIT...</span>
-                </div>
-            </div>
-
-            <div class="message-input-area" style="display: none;" id="messageInputArea">
-                <div class="input-wrapper">
-                    <button class="icon-btn" id="attachFileBtn">
-                        <i class="fas fa-paperclip"></i>
-                    </button>
-                    <button class="icon-btn" id="emojiBtn">
-                        <i class="fas fa-smile"></i>
-                    </button>
-                    <input type="text" id="messageInput" placeholder="TRANSMETTRE MESSAGE..." autocomplete="off">
-                    <button class="send-btn" id="sendBtn">
-                        <i class="fas fa-arrow-up"></i>
-                    </button>
-                </div>
-                <div class="encryption-indicator">
-                    <i class="fas fa-lock"></i> CHIFFRÉ BOUT-EN-BOUT
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal Changer Avatar - Style Identification -->
-    <div id="avatarModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3><i class="fas fa-fingerprint"></i> IDENTIFICATION VISUELLE</h3>
-                <button class="close-modal" onclick="closeAvatarModal()">&times;</button>
-            </div>
-            <div class="modal-body">
-                <div class="avatar-preview">
-                    <div class="preview-ring"></div>
-                    <img id="avatarPreview" class="avatar-preview-img" alt="Preview">
-                </div>
-                <div class="avatar-options">
-                    <button class="avatar-option-btn" onclick="document.getElementById('avatarUpload').click()">
-                        <i class="fas fa-upload"></i> IMPORTER
-                    </button>
-                    <button class="avatar-option-btn" id="randomAvatarBtn">
-                        <i class="fas fa-random"></i> GÉNÉRER
-                    </button>
-                </div>
-                <div class="avatar-gallery">
-                    <h4>IDENTITÉS PRÉDÉFINIES</h4>
-                    <div class="gallery-grid" id="avatarGallery"></div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button class="save-btn" id="saveAvatarBtn">VALIDER L'IDENTITÉ</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal Nouvelle Conversation - Style Renseignement -->
-    <div id="newChatModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3><i class="fas fa-user-plus"></i> CONTACTER UN AGENT</h3>
-                <button class="close-modal" onclick="closeNewChatModal()">&times;</button>
-            </div>
-            <div class="modal-body">
-                <div class="search-input">
-                    <i class="fas fa-search"></i>
-                    <input type="text" id="searchUserInput" placeholder="IDENTIFIANT DE L'AGENT...">
-                </div>
-                <div id="usersList" class="users-list">
-                    <div class="loading-terminal">RECHERCHE D'AGENTS...</div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <audio id="notificationSound" preload="auto">
-        <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3" type="audio/mpeg">
-    </audio>
-
-    <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
-    <script src="https://unpkg.com/emoji-mart@latest/dist/browser.js"></script>
     <script src="script.js"></script>
-    
     <script>
-        // Service Worker pour PWA
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('/sw.js').catch(console.log);
-        }
-        
-        // Demander permission notifications
-        if ('Notification' in window && Notification.permission !== 'denied') {
-            Notification.requestPermission();
+        // Rediriger si déjà connecté
+        if (localStorage.getItem('userId') && localStorage.getItem('user')) {
+            window.location.href = '/conversations.html';
         }
     </script>
-    <!-- Bouton menu mobile -->
-<button class="menu-toggle" id="menuToggle">
-    <i class="fas fa-bars"></i>
-</button>
-<div class="menu-overlay" id="menuOverlay"></div>
 </body>
 </html>

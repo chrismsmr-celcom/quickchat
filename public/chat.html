@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0a0a0a">
+    <title>ECHO - Conversation</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="page-chat">
+        <div class="chat-header">
+            <button class="back-btn" id="backToConversationsBtn" aria-label="Retour aux conversations">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="contact-info">
+                <div class="contact-avatar-ring">
+                    <img id="chatContactAvatar" class="avatar" alt="Contact">
+                </div>
+                <div>
+                    <h3 id="chatContactName"></h3>
+                    <div class="chat-contact-status" id="chatContactStatus">
+                        <span class="status-dot"></span> CHIFFREMENT ACTIF
+                    </div>
+                </div>
+            </div>
+            <div class="chat-actions">
+                <button class="icon-btn" id="attachImageBtn" aria-label="Envoyer une image">
+                    <i class="fas fa-image"></i>
+                </button>
+                <button class="icon-btn" id="emojiPickerBtn" aria-label="Émoticônes">
+                    <i class="fas fa-smile-wink"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="messages-container" id="messagesContainer">
+            <div class="messages-list" id="messagesList">
+                <div class="welcome-message">
+                    <div class="encryption-badge">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>CANAL SÉCURISÉ</span>
+                    </div>
+                    <div class="matrix-symbol">⟁</div>
+                    <p>Chargement des messages...</p>
+                </div>
+            </div>
+            <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                <div class="typing-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <span id="typingText">AGENT ÉCRIT...</span>
+            </div>
+        </div>
+
+        <div class="message-input-area">
+            <div class="input-wrapper">
+                <button class="icon-btn" id="attachFileBtn" aria-label="Joindre un fichier">
+                    <i class="fas fa-paperclip"></i>
+                </button>
+                <button class="icon-btn" id="emojiBtn" aria-label="Émoticônes">
+                    <i class="fas fa-smile"></i>
+                </button>
+                <input type="text" id="messageInput" placeholder="TRANSMETTRE MESSAGE..." autocomplete="off">
+                <button class="send-btn" id="sendBtn" aria-label="Envoyer">
+                    <i class="fas fa-arrow-up"></i>
+                </button>
+            </div>
+            <div class="encryption-indicator">
+                <i class="fas fa-lock"></i> CHIFFRÉ BOUT-EN-BOUT
+            </div>
+        </div>
+    </div>
+
+    <audio id="notificationSound" preload="auto">
+        <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+    <script src="https://unpkg.com/emoji-mart@latest/dist/browser.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Vérifier si l'utilisateur est connecté
+        const userId = localStorage.getItem('userId');
+        const userData = localStorage.getItem('user');
+        const conversationId = localStorage.getItem('currentConversationId');
+        
+        if (!userId || !userData) {
+            window.location.href = '/index.html';
+        }
+        if (!conversationId) {
+            window.location.href = '/conversations.html';
+        }
+        
+        // Bouton retour
+        document.getElementById('backToConversationsBtn').addEventListener('click', function() {
+            window.location.href = '/conversations.html';
+        });
+    </script>
+</body>
+</html>

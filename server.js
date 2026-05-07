@@ -12,18 +12,32 @@ require('dotenv').config();
 const app = express();
 const server = http.createServer(app);
 
-// Configuration CORS pour Render
+// Configuration CORS et Socket.io pour Render
 const io = socketIO(server, {
     cors: {
-        origin: process.env.NODE_ENV === 'production' 
-            ? ['https://ton-app.render.com', 'https://*.onrender.com']
-            : "*",
-        methods: ["GET", "POST"]
-    }
+        origin: "*",
+        methods: ["GET", "POST"],
+        credentials: true
+    },
+    transports: ['websocket', 'polling'],
+    allowEIO3: true
 });
-app.use(cors());
+
+app.use(cors({
+    origin: "*",
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    credentials: true
+}));
 app.use(express.json({ limit: '10mb' }));
 app.use(express.static('public'));
+
+// Servir les fichiers statiques avec le bon chemin
+app.use(express.static(path.join(__dirname, 'public')));
+
+// Route pour la racine
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
 
 const supabase = createClient(
     process.env.SUPABASE_URL,
@@ -32,13 +46,12 @@ const supabase = createClient(
 
 const onlineUsers = new Map();
 
-// Créer le dossier uploads s'il n'existe pas
+// Créer le dossier uploads
 const uploadDir = './uploads';
 if (!fs.existsSync(uploadDir)) {
-    fs.mkdirSync(uploadDir);
+    fs.mkdirSync(uploadDir, { recursive: true });
 }
 
-// Configuration multer pour les uploads
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
         cb(null, 'uploads/');
@@ -64,12 +77,10 @@ const upload = multer({
     }
 });
 
-// Servir les fichiers statiques uploads
 app.use('/uploads', express.static('uploads'));
 
 // ============ ROUTES API ============
 
-// Inscription
 app.post('/api/register', async (req, res) => {
     try {
         const { username, email, password } = req.body;
@@ -115,7 +126,6 @@ app.post('/api/register', async (req, res) => {
     }
 });
 
-// Connexion
 app.post('/api/login', async (req, res) => {
     try {
         const { email, password } = req.body;
@@ -155,7 +165,6 @@ app.post('/api/login', async (req, res) => {
     }
 });
 
-// Récupérer les utilisateurs
 app.get('/api/users', async (req, res) => {
     try {
         const { userId } = req.query;
@@ -168,12 +177,10 @@ app.get('/api/users', async (req, res) => {
         if (error) throw error;
         res.json(users || []);
     } catch (error) {
-        console.error('Erreur users:', error);
         res.json([]);
     }
 });
 
-// Récupérer les conversations
 app.get('/api/conversations/:userId', async (req, res) => {
     try {
         const { userId } = req.params;
@@ -223,12 +230,10 @@ app.get('/api/conversations/:userId', async (req, res) => {
         
         res.json(conversations);
     } catch (error) {
-        console.error('Erreur conversations:', error);
         res.json([]);
     }
 });
 
-// Récupérer les messages d'une conversation
 app.get('/api/messages/:conversationId', async (req, res) => {
     try {
         const { conversationId } = req.params;
@@ -242,12 +247,10 @@ app.get('/api/messages/:conversationId', async (req, res) => {
         if (error) throw error;
         res.json(messages || []);
     } catch (error) {
-        console.error('Erreur messages:', error);
         res.json([]);
     }
 });
 
-// Mettre à jour l'avatar
 app.post('/api/update-avatar', async (req, res) => {
     try {
         const { userId, avatarUrl } = req.body;
@@ -259,19 +262,17 @@ app.post('/api/update-avatar', async (req, res) => {
         
         res.json({ success: true, avatar: avatarUrl });
     } catch (error) {
-        console.error('Erreur avatar:', error);
         res.status(500).json({ error: error.message });
     }
 });
 
-// Upload d'image
 app.post('/api/upload-image', upload.single('image'), async (req, res) => {
     try {
         if (!req.file) {
             return res.status(400).json({ error: 'Aucune image fournie' });
         }
         
-        const protocol = process.env.NODE_ENV === 'production' ? 'https' : 'http';
+        const protocol = req.headers['x-forwarded-proto'] || 'https';
         const host = req.get('host');
         const imageUrl = `${protocol}://${host}/uploads/${req.file.filename}`;
         res.json({ success: true, imageUrl: imageUrl });
@@ -347,7 +348,7 @@ io.on('connection', (socket) => {
                 return;
             }
             
-            console.log('✅ Message sauvegardé:', newMessage);
+            console.log('✅ Message sauvegardé');
             
             await supabase
                 .from('conversations')
@@ -359,7 +360,6 @@ io.on('connection', (socket) => {
             const receiverSocketId = onlineUsers.get(receiverId);
             if (receiverSocketId) {
                 io.to(receiverSocketId).emit('new-message', newMessage);
-                console.log(`📤 Message envoyé à ${receiverId}`);
             }
             
         } catch (error) {
@@ -394,5 +394,4 @@ io.on('connection', (socket) => {
 const PORT = process.env.PORT || 3000;
 server.listen(PORT, '0.0.0.0', () => {
     console.log(`🚀 Serveur démarré sur http://0.0.0.0:${PORT}`);
-    console.log(`📡 Mode: ${process.env.NODE_ENV || 'development'}`);
 });

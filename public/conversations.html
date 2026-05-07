@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0a0a0a">
+    <title>ECHO - Conversations</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="page-conversations">
+        <div class="conversations-header">
+            <div class="user-info" id="userInfo">
+                <div class="avatar-container" id="avatarContainer">
+                    <div class="avatar-ring"></div>
+                    <img id="userAvatar" class="avatar" alt="Avatar">
+                    <div class="avatar-overlay">
+                        <i class="fas fa-camera-retro"></i>
+                    </div>
+                </div>
+                <div>
+                    <span id="userName"></span>
+                    <div class="user-status" id="userStatus">
+                        <span class="status-dot"></span> ACTIF
+                    </div>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn" id="themeBtn" aria-label="Thème">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="icon-btn" id="newChatBtn" aria-label="Nouvelle conversation">
+                    <i class="fas fa-plus-circle"></i>
+                </button>
+                <button class="icon-btn" id="logoutBtn" aria-label="Déconnexion">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="RECHERCHER UNE CONVERSATION...">
+        </div>
+        
+        <div class="conversations-list" id="conversationsList">
+            <div class="loading-terminal">CHARGEMENT DES CANAUX...</div>
+        </div>
+        
+        <div class="encryption-status">
+            <i class="fas fa-shield-virus"></i> CONNEXION SÉCURISÉE
+        </div>
+    </div>
+
+    <!-- Modal Nouvelle Conversation -->
+    <div id="newChatModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-plus"></i> CONTACTER UN AGENT</h3>
+                <button class="close-modal" onclick="closeNewChatModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="search-input">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchUserInput" placeholder="IDENTIFIANT DE L'AGENT...">
+                </div>
+                <div id="usersList" class="users-list">
+                    <div class="loading-terminal">RECHERCHE D'AGENTS...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Avatar -->
+    <div id="avatarModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-fingerprint"></i> IDENTIFICATION VISUELLE</h3>
+                <button class="close-modal" onclick="closeAvatarModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="avatar-preview">
+                    <div class="preview-ring"></div>
+                    <img id="avatarPreview" class="avatar-preview-img" alt="Preview">
+                </div>
+                <div class="avatar-options">
+                    <button class="avatar-option-btn" onclick="document.getElementById('avatarUpload').click()">
+                        <i class="fas fa-upload"></i> IMPORTER
+                    </button>
+                    <button class="avatar-option-btn" id="randomAvatarBtn">
+                        <i class="fas fa-random"></i> GÉNÉRER
+                    </button>
+                </div>
+                <div class="avatar-gallery">
+                    <h4>IDENTITÉS PRÉDÉFINIES</h4>
+                    <div class="gallery-grid" id="avatarGallery"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="save-btn" id="saveAvatarBtn">VALIDER L'IDENTITÉ</button>
+            </div>
+        </div>
+    </div>
+
+    <input type="file" id="avatarUpload" hidden accept="image/*">
+    <audio id="notificationSound" preload="auto">
+        <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+    <script src="https://unpkg.com/emoji-mart@latest/dist/browser.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Vérifier si l'utilisateur est connecté
+        const userId = localStorage.getItem('userId');
+        const userData = localStorage.getItem('user');
+        if (!userId || !userData) {
+            window.location.href = '/index.html';
+        }
+    </script>
+</body>
+</html>
