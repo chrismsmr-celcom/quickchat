@@ -1,0 +1,16 @@
+{
+  "name": "QuickChat",
+  "short_name": "QuickChat",
+  "description": "Application de messagerie instantanée",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#128c7e",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "https://api.dicebear.com/7.x/avataaars/svg?seed=QuickChat",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
